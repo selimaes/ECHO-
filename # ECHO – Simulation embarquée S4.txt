@@ -1,0 +1,85 @@
+# ECHO – Simulation embarquée S4
+
+## 1. Présentation
+
+ECHO est un robot intelligent destiné à assister les équipes de secours dans la localisation de survivants sous les décombres, grâce à l'analyse de signaux vibratoires et acoustiques.
+
+**Groupe :** Enginerds – 4IA4  
+
+
+## 2. Objectifs de la simulation
+
+- Valider l'architecture matérielle avant le câblage physique.
+- Vérifier l'acquisition des données des capteurs.
+- Tester la logique de commande du robot.
+- Vérifier le déclenchement des alertes.
+- Tester la détection des obstacles.
+- Mesurer le temps d'exécution de la logique de commande.
+
+## 3. Choix de l'outil
+
+Wokwi a été choisi pour sa compatibilité avec l'ESP32, la disponibilité des capteurs et la possibilité d'intégrer des composants personnalisés.
+
+Il permet de tester le programme embarqué et les interactions entre les composants avant leur déploiement physique.
+
+## 4. Composants utilisés
+
+| Composant | Fonction |
+|---|---|
+| ESP32 DevKit V1 | Traitement et commande |
+| MPU6050 | Acquisition des accélérations |
+| HC-SR04 | Détection des obstacles |
+| Potentiomètre | Simulation de l'entrée analogique du microphone |
+| L298N personnalisé | Commande des moteurs |
+| Deux moteurs DC personnalisés | Déplacement simulé |
+| LED rouge | Alerte lumineuse |
+| Buzzer | Alerte sonore |
+
+## 5. Fonctionnement
+
+Le système acquiert les données des capteurs et applique une logique de décision selon la classe IA simulée et la distance mesurée.
+
+Une présence humaine potentielle provoque l'arrêt des moteurs et l'activation des alertes lumineuse et sonore.
+
+Un obstacle situé à une distance inférieure ou égale à 20 cm provoque un arrêt de sécurité.
+
+En l'absence de signal suspect et d'obstacle, le robot poursuit son exploration.
+
+## 6. Exécution de la simulation
+
+1. Ouvrir le projet dans Wokwi.
+2. Démarrer la simulation.
+3. Utiliser le moniteur série pour injecter les classes IA.
+4. Modifier les paramètres des capteurs.
+5. Observer les états du robot et les actionneurs.
+
+| Commande | Classe |
+|---|---|
+| 0 | Tapotements humains |
+| 1 | Grattements |
+| 2 | Vibrations mécaniques |
+| 3 | Bruits ambiants |
+| 4 | AUTRE |
+
+## 7. Résultats
+
+- Acquisition des trois capteurs fonctionnelle.
+- Logique de décision des cinq classes testée.
+- Détection des obstacles fonctionnelle.
+- Actionneurs vérifiés dans le simulateur.
+- Temps maximal de commande observé : 250 µs.
+
+## 8. Limites et perspectives
+
+- Prédictions IA injectées manuellement.
+- Microphone remplacé par un potentiomètre.
+- Composants moteurs et driver simulés par des Custom Chips.
+- Seuil de sécurité provisoire fixé à 20 cm.
+- Intégration future du modèle TinyML INT8.
+- Validation future de la latence complète capteur-action et des performances sur matériel réel.
+
+## 9. Références
+
+- Documentation Wokwi : https://docs.wokwi.com/
+- Driver L298N : https://github.com/drf5n/Wokwi-Chip-L298N
+- Moteur DC personnalisé : Carlos Vicente Ariño Latorre et DIY Embedded Systems, licence MIT selon le code source utilisé.

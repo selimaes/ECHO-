@@ -1,0 +1,44 @@
+# ECHO – Rapport de tests fonctionnels S4
+
+## 1. Environnement de test
+
+- Simulateur : Wokwi
+- Microcontrôleur : ESP32
+- Langage : Arduino C++
+- Responsable : Dahmen Ele
+- Version : S4 – Simulation initiale
+- Modèle IA : prédictions simulées
+
+## 2. Résultats des tests
+
+| ID | Scénario | Résultat attendu | Résultat obtenu | Statut |
+|---|---|---|---|---|
+| T01 | Bruits ambiants | Exploration | Exploration | OK |
+| T02 | Tapotements humains | Arrêt et alerte | Alerte présence potentielle | OK |
+| T03 | Grattements | Arrêt et alerte | Alerte présence potentielle | OK |
+| T04 | Vibrations mécaniques | Exploration | Exploration | OK |
+| T05 | Classe AUTRE | Exploration | Exploration | OK |
+| T06 | Obstacle à 10 cm | Arrêt de sécurité | Arrêt à 10,02 cm | OK |
+| T07 | Éloignement de l'obstacle | Reprise de l'exploration | Exploration | OK |
+| T08 | Variation du MPU6050 | Modification des accélérations | Variation observée | OK |
+| T09 | Variation du potentiomètre | Modification de la valeur analogique | Variation observée | OK |
+| T10 | Vérification des actionneurs | Réaction conforme aux commandes | Vérification visuelle et sonore confirmée | OK |
+| T11 | Obstacle et présence humaine simultanés | Arrêt et alerte | À confirmer | Non validé |
+
+## 3. Mesures de performance
+
+| État | Temps de commande observé |
+|---|---|
+| Exploration | 71–72 µs |
+| Arrêt de sécurité | 73–95 µs |
+| Alerte présence potentielle | 250 µs |
+
+Le temps maximal de commande observé est de 0,25 ms.
+
+Cette mesure exclut le temps d'acquisition des capteurs et le temps d'inférence du modèle IA.
+
+## 4. Conclusion
+
+La première simulation du projet ECHO permet de valider la logique de commande, l'acquisition des capteurs, la détection des obstacles et le déclenchement des alertes dans l'environnement virtuel.
+
+L'intégration du modèle TinyML quantifié INT8, les tests de robustesse et les mesures sur le matériel physique seront réalisés lors des prochaines phases du projet.

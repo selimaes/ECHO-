@@ -1,0 +1,133 @@
+
+{
+  "version": 1,
+  "author": "Dahmen Ele - ECHO",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu1",
+      "top": -160,
+      "left": -260,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -170,
+      "left": 150,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 40,
+      "left": -260,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 0,
+      "left": 200,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 60,
+      "left": 200,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 100,
+      "left": 260,
+      "attrs": {
+        "volume": "0.1"
+      }
+    },
+    {
+      "type": "chip-l29n",
+      "id": "chip2",
+      "top": 240,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "chip-dc-motor",
+      "id": "motorL",
+      "top": 420,
+      "left": -180,
+      "attrs": {
+        "torque": "0"
+      }
+    },
+    {
+      "type": "chip-dc-motor",
+      "id": "motorR",
+      "top": 420,
+      "left": 180,
+      "attrs": {
+        "torque": "0"
+      }
+    }
+  ],
+  "connections": [
+    ["esp:TX0", "$serialMonitor:RX", "", []],
+    ["esp:RX0", "$serialMonitor:TX", "", []],
+
+    ["esp:3V3", "imu1:VCC", "red", []],
+    ["esp:GND.1", "imu1:GND", "black", []],
+    ["esp:D21", "imu1:SDA", "green", []],
+    ["esp:D22", "imu1:SCL", "blue", []],
+
+    ["esp:VIN", "ultrasonic1:VCC", "red", []],
+    ["esp:GND.1", "ultrasonic1:GND", "black", []],
+    ["esp:D5", "ultrasonic1:TRIG", "orange", []],
+    ["esp:D18", "ultrasonic1:ECHO", "purple", []],
+
+    ["esp:3V3", "pot1:VCC", "red", []],
+    ["esp:GND.2", "pot1:GND", "black", []],
+    ["esp:D34", "pot1:SIG", "green", []],
+
+    ["esp:D25", "r1:1", "red", []],
+    ["r1:2", "led1:A", "red", []],
+    ["led1:C", "esp:GND.1", "black", []],
+
+    ["esp:D27", "bz1:2", "orange", []],
+    ["bz1:1", "esp:GND.1", "black", []],
+
+    ["esp:RX2", "chip2:IN1", "green", []],
+    ["esp:TX2", "chip2:IN2", "blue", []],
+    ["esp:D32", "chip2:IN3", "green", []],
+    ["esp:D33", "chip2:IN4", "blue", []],
+
+    ["esp:D13", "chip2:EN A", "orange", []],
+    ["esp:D14", "chip2:EN B", "orange", []],
+
+    ["esp:GND.2", "chip2:GND", "black", []],
+    ["esp:VIN", "chip2:5V", "red", []],
+
+    ["chip2:OUT1", "motorL:V+", "red", []],
+    ["chip2:OUT2", "motorL:V-", "black", []],
+
+    ["chip2:OUT3", "motorR:V+", "red", []],
+    ["chip2:OUT4", "motorR:V-", "black", []]
+  ],
+  "dependencies": {}
+}
